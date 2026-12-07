@@ -310,13 +310,21 @@ for (const item of items) {
   const since = item.data.since ?? item.data.created ?? null
   const age = since ? daysSince(String(since)) : null
 
-  if (status === 'draft' && age !== null && age > DRAFT_DAYS)
+  const review = item.data.review_by ?? item.data.expires ?? null
+
+  // A draft carrying a review date that has not arrived yet was left open on
+  // purpose, and its author said when to look again. Reporting it every week
+  // until then is noise, and it is the same finding each time. Once the date
+  // passes it is reported below, at a higher severity than an ordinary draft.
+  const reviewDue = review ? daysSince(String(review)) : null
+  const parkedUntilReview = reviewDue !== null && reviewDue <= 0
+
+  if (status === 'draft' && age !== null && age > DRAFT_DAYS && !parkedUntilReview)
     add('stale', 'medium', `${id} has been a draft for ${age} days`, { id, file: item.file, age })
 
-  if (status === 'proposed' && age !== null && age > DRAFT_DAYS)
+  if (status === 'proposed' && age !== null && age > DRAFT_DAYS && !parkedUntilReview)
     add('stale', 'medium', `${id} has been proposed for ${age} days with no decision`, { id, file: item.file, age })
 
-  const review = item.data.review_by ?? item.data.expires ?? null
   if (review) {
     // daysSince is positive once the date has passed, which is exactly how
     // overdue a review is. Getting this backwards meant no review date could
