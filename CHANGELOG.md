@@ -11,9 +11,9 @@ reported as overdue, at high severity, as before.
 
 - Two tests added, 112 total
 
-Found by reading ten weeks of unattended reports on the stateful reference
-system, where the only two findings were drafts that say in their own text why
-they are drafts.
+Found on the stateful reference system, where the last scheduled report
+(2026-10-12) consisted of two drafts that each say in their own text why they
+are drafts.
 
 ## 0.8.2
 
