@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.8.3
+
+**The Librarian leaves a deliberately parked draft alone until its review date.**
+
+A draft or proposed item with a `review_by` date still in the future is no
+longer reported as stale. Its author said when to look again, and reporting it
+every week until then is the same finding each time. Once the date passes it is
+reported as overdue, at high severity, as before.
+
+- Two tests added, 112 total
+
+Found by reading ten weeks of unattended reports on the stateful reference
+system, where the only two findings were drafts that say in their own text why
+they are drafts.
+
 ## 0.8.2
 
 **The Gatherer no longer reports `CANNOT TELL` for a quiet range.**

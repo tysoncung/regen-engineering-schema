@@ -805,6 +805,20 @@ librarian('a long-open draft is stale', {
   expect: 'has been a draft for',
 })
 
+librarian('a draft with a review date still ahead is left alone', {
+  mutate: ({ write }) =>
+    write('customer/knowledge/rules/BR-926.md',
+      '---\nid: BR-926\ntype: business-rule\ntitle: Parked\nstatus: draft\nsince: 2020-01-01\nreview_by: 2999-01-01\naffects: [customer]\n---\nBR-001 is refined by this.\n'),
+  reject: 'BR-926 has been a draft for',
+})
+
+librarian('a draft whose review date has passed is reported twice over', {
+  mutate: ({ write }) =>
+    write('customer/knowledge/rules/BR-927.md',
+      '---\nid: BR-927\ntype: business-rule\ntitle: Forgotten\nstatus: draft\nsince: 2020-01-01\nreview_by: 2020-06-01\naffects: [customer]\n---\nBR-001 is refined by this.\n'),
+  expect: ['BR-927 has been a draft for', 'BR-927 was due for review'],
+})
+
 librarian('an overdue review date is reported', {
   mutate: ({ write }) =>
     write('customer/knowledge/assumptions/ASM-925.md',
